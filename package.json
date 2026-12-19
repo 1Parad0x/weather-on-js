@@ -1,0 +1,7 @@
+{
+  "name": "weather-on-js",
+  "private": true,
+  "scripts": {
+    "verify": "node --check app.js && node --test"
+  }
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>City weather</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="icons/weather.png">
+    <script defer src="weather.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+    <header>
+        <h1 data-label="title"></h1>
+        <button id="en">EN</button>
+        <button id="ru">RU</button>
+    </header>
+    <form>
+        <label for="query" data-label="city"></label>
+        <div>
+            <input id="query" type="search" placeholder="London, Київ, Žilina…">
+            <button data-label="search"></button>
+        </div>
+    </form>
+    <p role="status"></p>
+    <div id="options"></div>
+    <section hidden>
+        <h2></h2>
+        <small id="observed"></small>
+        <div class="summary">
+            <img width="80" height="80" alt="">
+            <strong id="degrees"></strong>
+        </div>
+        <p id="day"></p>
+        <dl></dl>
+    </section>
+    <footer><a href="https://open-meteo.com/">Open-Meteo</a> ·
+        <a href="https://www.geonames.org/">GeoNames</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+* { box-sizing: border-box }
+body {
+    margin: 0;
+    background: #141a23;
+    color: #f3f7ff;
+    font: 1rem/1.45 system-ui, sans-serif;
+}
+main {
+    max-width: 29rem;
+    margin: 6vh auto;
+    padding: clamp(16px, 5vw, 28px);
+    background: #202b3b;
+    border-radius: 18px;
+    box-shadow: 0 16px 48px #0003;
+    overflow-wrap: anywhere;
+}
+header, form div, .summary { display: flex; align-items: center; gap: 8px }
+header { margin-bottom: 20px }
+h1 { margin: 0 auto 0 0; font-size: 1.25rem }
+input, button {
+    background: #141e2e;
+    color: inherit;
+    border: 1px solid #53667f;
+    border-radius: 9px;
+    font: inherit;
+    padding: 9px 12px;
+}
+input { flex: 1; min-width: 0 }
+input::placeholder { color: #a7b6cc }
+button { cursor: pointer; font-weight: 600 }
+button:hover { border-color: white }
+form button, [aria-pressed=true] { background: #8bc8ff; color: #10243b }
+:focus-visible { outline: 3px solid #ffd077; outline-offset: 2px }
+label, dt, small, footer { color: #becde1; font-size: .88rem }
+label { display: block; margin-bottom: 5px }
+section, footer { text-align: center }
+h2 { font-size: 1.4rem; margin-bottom: 0 }
+#options button { width: 100%; margin-bottom: 6px }
+.summary { justify-content: center; gap: 20px; margin: 20px auto; font-size: 3rem }
+dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px }
+dl div { padding: 10px 0; background: #192333; border-radius: 8px }
+dd { margin: 0; font-size: 1.15rem; font-weight: 600 }
+a, strong { color: #91ccff }
+footer { margin-top: 24px; font-size: .8rem }
+@media (max-width: 480px) { main { margin: 0; border-radius: 0 } }
