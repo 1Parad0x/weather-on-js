@@ -40,8 +40,9 @@ function render() {
     const degrees = value => Math.round(value) + '°'
     $('h2').textContent = name
     $('#observed').textContent = [localDate(data.observed, lang), data.time, data.timezone].join(' · ')
-    $('img').src = 'icons/' + data.icon + '.png'
+    $('img').src = data.icon === 'moon' ? 'icons/moon.svg' : 'icons/' + data.icon + '.png'
     $('#degrees').textContent = degrees(data.temperature) + 'C'
+    $('#condition').textContent = data.condition[lang]
     $('#day').textContent = words.day + ' · ' + localDate(data.day, lang)
     $('dl').replaceChildren()
     const values = [degrees(data.min), degrees(data.max), data.wind + ' ' + words.speed,

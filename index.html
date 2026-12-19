@@ -25,12 +25,15 @@
     </form>
     <p role="status"></p>
     <div id="options"></div>
-    <section hidden>
+    <section hidden aria-live="polite">
         <h2></h2>
         <small id="observed"></small>
         <div class="summary">
             <img width="80" height="80" alt="">
-            <strong id="degrees"></strong>
+            <div>
+                <strong id="degrees"></strong>
+                <div id="condition"></div>
+            </div>
         </div>
         <p id="day"></p>
         <dl></dl>

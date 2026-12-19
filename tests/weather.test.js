@@ -1,6 +1,6 @@
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
-const { normalize, localDate, cities, request, latestOnly } = require('../weather')
+const { normalize, localDate, cities, forecast, request, latestOnly } = require('../weather')
 const fixture = require('./forecast.json')
 
 test('keeps city wall times across DST and a different browser day', () => {
@@ -58,4 +58,66 @@ test('late results cannot overwrite a newer search', async () => {
     slow.resolve('old')
     await old
     assert.deepEqual(shown, ['new'])
+})
+
+test('distinguishes thunderstorms, showers and unknown weather in both languages', () => {
+    const data = structuredClone(fixture)
+    for (const [code, en, ru] of [
+        [2, 'Partly cloudy', 'Переменная облачность'],
+        [45, 'Fog', 'Туман'],
+        [66, 'Freezing rain', 'Ледяной дождь'],
+        [81, 'Rain showers', 'Ливень'],
+        [86, 'Snow showers', 'Снежные заряды'],
+        [95, 'Thunderstorm', 'Гроза'],
+        [99, 'Thunderstorm with hail', 'Гроза с градом'],
+        [123, 'Conditions unavailable', 'Нет данных о погоде']
+    ]) {
+        data.current.weather_code = code
+        assert.deepEqual(normalize(data).condition, { en, ru })
+    }
+})
+
+test('rejects invalid dates and malformed sunlight fields but accepts missing polar times', () => {
+    const data = structuredClone(fixture)
+    delete data.daily.sunrise
+    assert.equal(normalize(data).sunrise, '—')
+    data.daily.sunset = 123
+    assert.throws(() => normalize(data), /invalid/)
+    data.daily.sunset = [null]
+    for (const day of ['2026-02-29', '2026-13-40', null]) {
+        data.daily.time = [day]
+        assert.throws(() => normalize(data), /invalid/)
+    }
+})
+
+test('rejects malformed city results before offering a choice', async t => {
+    const fetch = t.mock.method(global, 'fetch')
+    for (const place of [null, { name: 'City', latitude: 0, longitude: 0, country: {} }]) {
+        fetch.mock.mockImplementation(async () => Response.json({ results: [place] }))
+        await assert.rejects(cities('city', 'en'), /invalid/)
+    }
+})
+
+test('a late error cannot clear a newer forecast', async () => {
+    const run = latestOnly()
+    const slow = Promise.withResolvers()
+    const old = run(() => slow.promise, assert.fail, assert.fail)
+    await run(() => 'forecast', value => assert.equal(value, 'forecast'), assert.fail)
+    slow.reject(Error('offline'))
+    await old
+})
+
+test('uses the location’s day/night flag for clear skies', async t => {
+    const data = structuredClone(fixture)
+    data.current.weather_code = 0
+    data.current.is_day = 0
+    t.mock.method(global, 'fetch', async url => {
+        assert.ok(url.searchParams.get('current').split(',').includes('is_day'))
+        assert.equal(url.searchParams.get('timezone'), 'auto')
+        return Response.json(data)
+    })
+    const place = { latitude: 48, longitude: 17 }
+    assert.equal((await forecast(place)).icon, 'moon')
+    data.current.is_day = 1
+    assert.equal((await forecast(place)).icon, 'sun')
 })

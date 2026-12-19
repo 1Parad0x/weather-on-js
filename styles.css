@@ -20,7 +20,7 @@ h1 { margin: 0 auto 0 0; font-size: 1.25rem }
 input, button {
     background: #141e2e;
     color: inherit;
-    border: 1px solid #53667f;
+    border: 1px solid #7489a3;
     border-radius: 9px;
     font: inherit;
     padding: 9px 12px;
@@ -37,6 +37,7 @@ section, footer { text-align: center }
 h2 { font-size: 1.4rem; margin-bottom: 0 }
 #options button { width: 100%; margin-bottom: 6px }
 .summary { justify-content: center; gap: 20px; margin: 20px auto; font-size: 3rem }
+#condition { font-size: 1rem }
 dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px }
 dl div { padding: 10px 0; background: #192333; border-radius: 8px }
 dd { margin: 0; font-size: 1.15rem; font-weight: 600 }
